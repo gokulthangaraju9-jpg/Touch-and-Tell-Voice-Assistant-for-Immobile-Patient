@@ -1,0 +1,13 @@
+  Hardware Component 
+
+1) DF Mini MP3 Player
+
+2) Speaker
+
+3) TTP2233 Touch Sensor -5
+
+4) Arduino IDE 
+ 
+5) Breadboard
+
+6)330 OHM 1/4W Resistor

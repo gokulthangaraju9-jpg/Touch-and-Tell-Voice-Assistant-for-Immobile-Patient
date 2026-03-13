@@ -1,0 +1,59 @@
+#include <SoftwareSerial.h>
+#include <DFRobotDFPlayerMini.h>
+
+SoftwareSerial dfSerial(10, 11); // RX, TX
+DFRobotDFPlayerMini dfplayer;
+
+// Touch sensor pins
+const int thumbPin  = 2;
+const int indexPin  = 3;
+const int middlePin = 4;
+const int ringPin   = 5;
+const int littlePin = 6;
+
+void setup() {
+  pinMode(thumbPin, INPUT);
+  pinMode(indexPin, INPUT);
+  pinMode(middlePin, INPUT);
+  pinMode(ringPin, INPUT);
+  pinMode(littlePin, INPUT);
+
+  Serial.begin(9600);
+  dfSerial.begin(9600);
+
+  if (!dfplayer.begin(dfSerial)) {
+    Serial.println("DFPlayer not detected!");
+    while (true);
+  }
+
+  dfplayer.volume(25); // Volume range: 0–60
+  
+}
+
+void loop() {
+
+  if (digitalRead(thumbPin) == HIGH) {
+    dfplayer.play(1);
+    delay(500);
+  }
+
+  if (digitalRead(indexPin) == HIGH) {
+    dfplayer.play(2);
+    delay(500);
+  }
+
+  if (digitalRead(middlePin) == HIGH) {
+    dfplayer.play(3);
+    delay(500);
+  }
+
+  if (digitalRead(ringPin) == HIGH) {
+    dfplayer.play(4);
+    delay(500);
+  }
+
+  if (digitalRead(littlePin) == HIGH) {
+    dfplayer.play(5);
+    delay(500);
+  }
+}
